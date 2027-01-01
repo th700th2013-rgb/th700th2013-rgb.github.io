@@ -1,33 +1,458 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>المحاسب الشامل</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المحاسب الشامل V19 — إدارة الحسابات والديون</title>
+
+  <!-- وسوم معاينة المشاركة (واتساب / تيليجرام / فيسبوك / X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:site_name" content="المحاسب الشامل" />
+  <meta property="og:title" content="المحاسب الشامل V19 — إدارة الحسابات والديون" />
+  <meta property="og:description" content="تطبيق أندرويد مجاني بدون إعلانات لإدارة المصاريف، الوارد، الديون، والتقرير الشهري بـ 3 عملات (ر.ي، ر.س، $) مع بصمة وPIN وتصدير PDF وExcel ومزامنة Google Drive." />
+  <meta property="og:image" content="share.jpg" />
+  <meta property="og:image:secure_url" content="share.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="المحاسب الشامل V19 — إدارة الحسابات والديون" />
+  <meta name="twitter:description" content="إدارة المصاريف والديون والتقارير الشهرية بالريال اليمني والسعودي والدولار دون إنترنت، مع مزامنة Google Drive كل 5 دقائق وتصدير PDF وExcel." />
+  <meta name="twitter:image" content="share.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
-    body { font-family: Tahoma, Arial, sans-serif; background: #f4f7f6; color: #1a2b28; margin: 0; padding: 20px; line-height: 1.8; }
-    .card { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border-top: 5px solid #0f766e; }
-    h1 { color: #0f766e; margin-top: 0; font-size: 1.6rem; }
-    .meta { color: #526763; font-size: 0.95rem; margin-bottom: 18px; }
-    .links { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
-    a.btn { display: inline-block; padding: 10px 16px; border-radius: 8px; background: #0f766e; color: #fff; text-decoration: none; font-weight: bold; }
-    a.btn.alt { background: #e6f2f0; color: #0f766e; }
-    footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 0.9rem; color: #526763; }
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 36px;
+      direction: rtl;
+      text-align: right;
+      font-family: "IBM Plex Sans Arabic", "Tajawal", "Cairo", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(45, 212, 191, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(16, 185, 129, 0.12), transparent 40%),
+        #051d21;
+      color: #163033;
+      line-height: 1.75;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ms19-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .ms19-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .ms19-card {
+      background: #ffffff;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid #d5e6e5;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
+      margin-bottom: 18px;
+    }
+
+    .ms19-hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 36px 20px 30px;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(45, 212, 191, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 80%, rgba(16, 185, 129, 0.2), transparent 45%),
+        linear-gradient(155deg, #062b30 0%, #0a454c 52%, #07262a 100%);
+      color: #ffffff;
+    }
+
+    .ms19-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(94, 234, 212, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(94, 234, 212, 0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .ms19-hero-inner { position: relative; z-index: 2; }
+
+    .ms19-ver-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .ms19-icon-box {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ms19-icon-box img {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      object-fit: cover;
+      border: 2.5px solid #5eead4;
+      box-shadow: 0 0 24px rgba(45, 212, 191, 0.52), 0 12px 24px rgba(0, 0, 0, 0.36);
+      background: #08363c;
+    }
+
+    .ms19-title {
+      margin: 0 0 6px;
+      font-size: 31px;
+      font-weight: 700;
+      color: #f0fdfa;
+      line-height: 1.3;
+      text-shadow: 0 0 20px rgba(94, 234, 212, 0.42);
+    }
+
+    .ms19-subtitle {
+      margin: 0 auto 18px;
+      max-width: 500px;
+      font-size: 14.5px;
+      color: #cdeae8;
+    }
+
+    .ms19-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .ms19-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(153, 246, 228, 0.28);
+      color: #e6fffb;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .ms19-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      background: #d9eceb;
+      gap: 1px;
+      border-bottom: 1px solid #d9eceb;
+    }
+
+    .ms19-spec-item {
+      background: #ffffff;
+      padding: 15px 12px;
+      text-align: center;
+    }
+
+    .ms19-spec-label { font-size: 12px; color: #5a777a; margin-bottom: 4px; }
+    .ms19-spec-val { font-size: 15px; font-weight: 700; color: #0b3c42; line-height: 1.4; }
+    .ms19-spec-val.ms19-green { color: #059669; }
+
+    .ms19-dl-area {
+      padding: 22px 18px 20px;
+      background: linear-gradient(180deg, #f8fcfc 0%, #ffffff 100%);
+      text-align: center;
+    }
+
+    .ms19-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 440px;
+      padding: 15px 22px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.34);
+    }
+
+    .ms19-dl-meta { margin: 10px 0 0; font-size: 12.5px; color: #557275; }
+
+    .ms19-update-note {
+      margin: 12px auto 0;
+      max-width: 540px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .ms19-box {
+      background: #ffffff;
+      border: 1px solid #d7e8e7;
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+    }
+
+    .ms19-about-box {
+      border-right: 4px solid #0d9488;
+      background: linear-gradient(135deg, #ffffff 0%, #f4fbfa 100%);
+    }
+
+    .ms19-sec-title {
+      margin: 0 0 12px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #093d43;
+      line-height: 1.4;
+    }
+
+    .ms19-sec-title-center {
+      text-align: center;
+      color: #e6fffb;
+      margin: 24px 0 14px;
+    }
+
+    .ms19-about-box p { margin: 0; font-size: 14.8px; color: #2f4b4e; line-height: 1.85; }
+
+    .ms19-whatsnew {
+      background: linear-gradient(145deg, #073136 0%, #0b464d 100%);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #e6fffb;
+    }
+
+    .ms19-whatsnew .ms19-sec-title { color: #99f6e4; }
+
+    .ms19-changelog-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .ms19-changelog-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.8px;
+      color: #d9f3f0;
+      line-height: 1.7;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(153, 246, 228, 0.14);
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+
+    .ms19-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      box-shadow: 0 0 8px rgba(45, 212, 191, 0.85);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .ms19-features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .ms19-feat {
+      background: #ffffff;
+      border: 1px solid #d7e8e7;
+      border-radius: 18px;
+      padding: 16px 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .ms19-feat h4 { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: #0a3c42; }
+    .ms19-feat p { margin: 0; font-size: 13.4px; color: #3f5c5f; line-height: 1.75; }
+
+    .ms19-dev {
+      background: linear-gradient(135deg, #ecf9f7 0%, #e1f4f1 100%);
+      border: 1px solid #9fd8d0;
+      border-radius: 20px;
+      padding: 20px 18px;
+      text-align: center;
+    }
+
+    .ms19-dev-name { font-size: 15.5px; font-weight: 700; color: #08383e; margin: 0 0 6px; }
+    .ms19-dev-phone { font-size: 14.5px; color: #214e53; margin: 0 0 14px; font-weight: 600; }
+
+    .ms19-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0d5c62 0%, #07393e 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14.8px;
+      font-weight: 700;
+    }
+
+    .ms19-footer-links {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: #4f6c6f;
+    }
+
+    .ms19-footer-links a { color: #0f766e; text-decoration: none; margin: 0 6px; font-weight: 600; }
+
+    @media (max-width: 560px) {
+      .ms19-title { font-size: 26px; }
+      .ms19-features-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>المحاسب الشامل</h1>
-    <p class="meta">تطبيق أندرويد لإدارة الحسابات الشخصية والديون والمصروفات محلياً على جهازك — معرّف الحزمة: <strong>com.hsaedlt.fa</strong></p>
-    <p>يساعدك تطبيق <strong>المحاسب الشامل</strong> على تسجيل الحسابات والعمليات المالية بسهولة، وحماية بياناتك برمز PIN أو البصمة، مع إمكانية حفظ نسخة احتياطية خاصة ومشفّرة ضمن مجلد التطبيق المخفي (appDataFolder) داخل حسابك الشخصي في Google Drive لاستعادتها عند الحاجة.</p>
-    <p>تبقى جميع بياناتك المالية تحت سيطرتك الكاملة على هاتفك أو داخل حسابك الشخصي في Google Drive، ولا نحتفظ بها على أي خوادم خارجية.</p>
-    <div class="links">
-      <a class="btn" href="privacy.html">سياسة الخصوصية</a>
-      <a class="btn alt" href="terms.html">بنود الخدمة</a>
+  <div class="ms19-wrap">
+    <div class="ms19-card">
+      <div class="ms19-hero">
+        <div class="ms19-hero-inner">
+          <div class="ms19-ver-pill">إصدار <span class="ms19-ltr">V19</span> الجديد • <span class="ms19-ltr">Native Android</span></div>
+          <div class="ms19-icon-box">
+            <img src="icon.jpg" alt="أيقونة تطبيق المحاسب الشامل V19" width="112" height="112" />
+          </div>
+          <h1 class="ms19-title">المحاسب الشامل</h1>
+          <p class="ms19-subtitle">الإدارة الذكية للمصاريف الشخصية، دخل العمل، دفتر الديون، والتقارير الشهرية بتصميم عصري ومزامنة سحابية آمنة</p>
+          <div class="ms19-badges">
+            <span class="ms19-badge">يعمل بدون إنترنت</span>
+            <span class="ms19-badge">بصمة و <span class="ms19-ltr">PIN</span> سريع</span>
+            <span class="ms19-badge">مزامنة <span class="ms19-ltr">Google Drive</span></span>
+            <span class="ms19-badge">بدون إعلانات</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ms19-specs">
+        <div class="ms19-spec-item">
+          <div class="ms19-spec-label">الإصدار الحالي</div>
+          <div class="ms19-spec-val"><span class="ms19-ltr">V19 (19.0)</span></div>
+        </div>
+        <div class="ms19-spec-item">
+          <div class="ms19-spec-label">الترخيص</div>
+          <div class="ms19-spec-val ms19-green">مجاني • بدون إعلانات</div>
+        </div>
+        <div class="ms19-spec-item">
+          <div class="ms19-spec-label">النظام</div>
+          <div class="ms19-spec-val"><span class="ms19-ltr">Android</span> (تطبيق أصلي)</div>
+        </div>
+        <div class="ms19-spec-item">
+          <div class="ms19-spec-label">العملات المدعومة</div>
+          <div class="ms19-spec-val">ر.ي • ر.س • <span class="ms19-ltr">$</span></div>
+        </div>
+        <div class="ms19-spec-item">
+          <div class="ms19-spec-label">النسخ الاحتياطي السحابي</div>
+          <div class="ms19-spec-val"><span class="ms19-ltr">Google Drive</span> • كل 5 دقائق</div>
+        </div>
+        <div class="ms19-spec-item">
+          <div class="ms19-spec-label">التخصيص والخطوط</div>
+          <div class="ms19-spec-val">ليلي / نهاري + 4 خطوط عربية</div>
+        </div>
+      </div>
+
+      <div class="ms19-dl-area">
+        <!-- استبدل رابط_تحميل_APK_هنا برابط ملف APK المباشر -->
+        <a class="ms19-dl-btn" href="رابط_تحميل_APK_هنا" target="_blank" rel="noopener noreferrer">
+          تحميل التطبيق مباشرة (<span class="ms19-ltr">APK - V19</span>)
+        </a>
+        <p class="ms19-dl-meta">ملف تثبيت مباشر وآمن • يعمل دون إنترنت مع مزامنة سحابية اختيارية</p>
+        <div class="ms19-update-note">
+          <strong>ملاحظة للمستخدمين السابقين:</strong> ثبّت إصدار <strong><span class="ms19-ltr">V19</span></strong> فوق النسخة الحالية مباشرة <strong>دون إلغاء التثبيت</strong> حتى تبقى جميع ملفات الحسابات والديون والإعدادات محفوظة.
+        </div>
+      </div>
     </div>
-    <footer>
-      للتواصل والدعم الفني: <a href="mailto:th700th2013@gmail.com">th700th2013@gmail.com</a>
-    </footer>
+
+    <div class="ms19-box ms19-about-box">
+      <h2 class="ms19-sec-title">نبذة عن التطبيق</h2>
+      <p>
+        تطبيق <strong>المحاسب الشامل</strong> نظام محاسبي متكامل يغنيك عن الدفاتر الورقية، مطوّر كتطبيق أندرويد أصلي سريع وخفيف بواجهة عربية مريحة تدعم الوضع الليلي والنهاري وتصميم <span class="ms19-ltr">Glassmorphism</span> العصري. يتيح لك متابعة واردات عملك ومصاريفك الشخصية والعائلية، وإدارة ديونك بدقة بالريال اليمني والسعودي والدولار دون خلط عملات، ويعمل بالأساس دون إنترنت مع دعم المزامنة السحابية المباشرة والآمنة عبر <strong><span class="ms19-ltr">Google Drive</span></strong>.
+      </p>
+    </div>
+
+    <div class="ms19-box ms19-whatsnew">
+      <h2 class="ms19-sec-title">ما الجديد في إصدار <span class="ms19-ltr">V19</span>؟</h2>
+      <ul class="ms19-changelog-list">
+        <li><span class="ms19-dot"></span><span><strong>إعادة تصميم جميع ملفات <span class="ms19-ltr">PDF</span>:</strong> توحيد كل التقارير بخط <strong><span class="ms19-ltr">IBM Plex Sans Arabic</span></strong> بوضوح وتباعد مريح وتصحيح اتجاه التواريخ والأقواس.</span></li>
+        <li><span class="ms19-dot"></span><span><strong>شاشة التقرير الشهري وتذكير الديون:</strong> تقرير شهري تفصيلي حسب المجال والعملة، وتنبيهات تلقائية لمواعيد الديون الساعة <strong>9 صباحاً</strong> دون إظهار الاسم أو المبلغ على شاشة القفل.</span></li>
+        <li><span class="ms19-dot"></span><span><strong>التحكم الكامل بالخطوط العربية:</strong> شاشة فرعية لتغيير حجم الخط والتبديل بين 4 خطوط عربية مدمجة (<span class="ms19-ltr">System</span>، <span class="ms19-ltr">Cairo</span>، <span class="ms19-ltr">Tajawal</span>، <span class="ms19-ltr">IBM Plex Sans Arabic</span>).</span></li>
+        <li><span class="ms19-dot"></span><span><strong>ملخص علوي ذكي وتأكيد الخروج:</strong> ربط البطاقة العلوية بالمجالات والعملة المختارة، مع مربع تأكيد عند الخروج من التطبيق.</span></li>
+        <li><span class="ms19-dot"></span><span><strong>مزامنة أذكى وإدخال صوتي:</strong> حفظ تلقائي صامت كل <strong>5 دقائق</strong> مع الاحتفاظ بآخر 30 نسخة تاريخية، وإدخال صوتي عبر محركات الصوت في الهاتف.</span></li>
+      </ul>
+    </div>
+
+    <h2 class="ms19-sec-title ms19-sec-title-center">أبرز مميزات المحاسب الشامل</h2>
+    <div class="ms19-features-grid">
+      <div class="ms19-feat">
+        <h4>3 عملات بأرصدة منفصلة</h4>
+        <p>إدخال المبالغ بالريال اليمني (ر.ي)، السعودي (ر.س)، والدولار (<span class="ms19-ltr">$</span>) مع فصل رصيد كل عملة وضبط أسعار الصرف.</p>
+      </div>
+      <div class="ms19-feat">
+        <h4>ملفات مستقلة وملخص المجالات</h4>
+        <p>إنشاء ملف لكل شهر أو مشروع وتصنيف العمليات حسب المجالات وتحديث البطاقة العلوية فوراً.</p>
+      </div>
+      <div class="ms19-feat">
+        <h4>دفتر الديون وتذكير المواعيد</h4>
+        <p>ديون «لي وعلي» بالعملات الثلاث، ربط تلقائي بملفات الحسابات، سداد جزئي، وتنبيهات خصوصية الساعة 9 صباحاً.</p>
+      </div>
+      <div class="ms19-feat">
+        <h4>التقرير الشهري التفصيلي</h4>
+        <p>ملخص كامل لكل شهر حسب المجال والعملة لمعرفة اتجاهات الدخل والمصروفات والصافي.</p>
+      </div>
+      <div class="ms19-feat">
+        <h4>إدخال صوتي وآلة حاسبة مدمجة</h4>
+        <p>عمليات حسابية (+، -، ×، ÷، %) داخل خانة المبلغ وإدخال صوتي مع تحليل الأرقام العربية.</p>
+      </div>
+      <div class="ms19-feat">
+        <h4>تقارير <span class="ms19-ltr">PDF</span> و <span class="ms19-ltr">Excel</span></h4>
+        <p>تصدير كشوفات الحسابات والديون والتقرير الشهري وجميع الملفات بصيغة <span class="ms19-ltr">PDF</span> أو <span class="ms19-ltr">CSV</span>.</p>
+      </div>
+    </div>
+
+    <div class="ms19-dev">
+      <p class="ms19-dev-name">تطوير وبرمجة: م/ هادي سالم الصيعري</p>
+      <p class="ms19-dev-phone">للاستفسار والدعم الفني: <span class="ms19-ltr">+967-771-445-349</span></p>
+      <a class="ms19-wa-btn" href="https://wa.me/967771445349" target="_blank" rel="noopener noreferrer">تواصل عبر واتساب</a>
+      <div class="ms19-footer-links">
+        <a href="privacy.html">سياسة الخصوصية</a> •
+        <span><span class="ms19-ltr">com.hsaedlt.fa</span> • <span class="ms19-ltr">V19</span></span>
+      </div>
+    </div>
   </div>
 </body>
 </html>
